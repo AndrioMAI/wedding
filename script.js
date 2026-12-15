@@ -29,7 +29,7 @@ const guest = new URLSearchParams(location.search).get('guest');
 $('#greeting').textContent = guest ? `Дорогие ${guest}!` : CONFIG.greeting;
 $('#invitationText').textContent = CONFIG.invitationText;
 
-/* ---- Календарь: день свадьбы + соседи, кружок на средней дате ---- */
+/* ---- Календарь ---- */
 const WD = ['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
 const MO = ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
 const [cy, cm, cd] = CONFIG.weddingDate.slice(0, 10).split('-').map(Number);
@@ -188,9 +188,9 @@ function confetti(el) {
   }
 }
 
-/* ---- Отправка анкеты ---- */
+/* ---- Отправка анкеты (Apps Script → Telegram; send.php тоже поддерживает) ---- */
 $('#rsvpForm').addEventListener('submit', async e => {
-  e.preventDefault();
+  e.preventDefault(); // обязательные поля браузер уже проверил
   const form = e.target, btn = $('#sendBtn'), status = $('#formStatus');
   const fd = new FormData(form);
   const data = { name: fd.get('name').trim(), attendance: fd.get('attendance'), extra: {}, website: fd.get('website') };
@@ -199,17 +199,15 @@ $('#rsvpForm').addEventListener('submit', async e => {
     data.extra[q.dataset.label] = vals.length > 1 ? vals.join(', ') : (vals[0] || '—');
   });
   btn.disabled = true; status.textContent = 'Отправляем…'; status.className = '';
-  const ep = CONFIG.rsvp.endpoint, external = /^https?:/i.test(ep);
-  const payload = external
-    ? { 'Имя': data.name, 'Присутствие': data.attendance, ...data.extra,
-        _subject: 'Анкета гостя — свадьба ' + CONFIG.coupleNames, _template: 'table', _captcha: 'false', _honey: data.website }
-    : data;
   try {
-    const r = await fetch(ep, { method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload) });
+    // text/plain = «простой» запрос: Apps Script не умеет OPTIONS-предзапросы [[10]]
+    const r = await fetch(CONFIG.rsvp.endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(data)
+    });
     const j = await r.json().catch(() => ({}));
-    if (!(external ? r.ok : j.ok === true)) throw new Error();
+    if (j.ok !== true) throw new Error();
     form.reset();
     status.textContent = 'Спасибо! Ваш ответ отправлен 🤍'; status.className = 'ok';
     confetti(btn);

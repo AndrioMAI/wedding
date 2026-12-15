@@ -8,13 +8,13 @@ const CONFIG = {
   greeting: "Наши дорогие и любимые!",
   invitationText: "Скоро в нашей жизни состоится очень важное событие — наша свадьба.\nИ этот день мы хотим провести в кругу самых близких нам людей.\nПриглашаем Вас на нашу свадьбу!",
 
-  heroPhoto: "img/couple.jpg",               // фото IMG_3567.JPG от Яны
+  heroPhoto: "img/couple.jpg",
 
   theme: {
     bg: "#faf6ee", bgAlt: "#f7ebe5",
     sage: "#a9b7a2", rose: "#d9a7a0", peach: "#f0c9ad", lilac: "#c9b8d4",
     text: "#6b5b4e", envelope: "#aab8a3",
-    seal: "#c9a06a"                          // сургуч как на исходнике — бежево-золотой
+    seal: "#c9a06a"
   },
 
   timing: [
@@ -27,20 +27,18 @@ const CONFIG = {
   venue: {
     name: "Теплица парк",
     address: "Липовая ул., д. 3, ВНИИССОК, Московская обл.",
-    photo: "https://avatars.mds.yandex.net/get-altay/10456159/2a0000018a4670460a94b1b8a05aed6afd38/orig", // лучше скачать и заменить на "img/venue.jpg"
+    photo: "https://avatars.mds.yandex.net/get-altay/10456159/2a0000018a4670460a94b1b8a05aed6afd38/orig",
     mapUrl: "https://yandex.ru/maps/org/teplitsa_park/189981695839/"
   },
 
   dressCode: {
     text: "Мы будем рады, если Вы поддержите нашу цветовую гамму. И конечно, мои дорогие и красивые дамы, попрошу Вас воздержаться от использования белых цветов в Ваших образах.",
-    // hex или пути к вырезанным кружочкам: "img/dc1.png", ...
     colors: ["#b9bdbf", "#a9c3d2", "#4a4f38", "#2f2f2f", "#7a7d4a", "#d6c3a5", "#b5c0a8", "#e8cfc4", "#c49a94", "#8a5f45"]
   },
 
   details: [
     { icon: "gift", title: "Подарки",
-      // черновик деликатного намёка — Яна пришлёт свой текст, просто замени строку
-      text: "Не ломайте голову над подарком: мы копим на большую семейную мечту и будем благодарны за вклад в неё — конверт с тёплыми пожеланиями станет для нас лучшим подарком." },
+      text: "Не ломайте голову над подарком: мы копим на большую семейную мечту и будем благодарны за вклад в неё — конверт с тёплыми пожеланиями станут для нас лучшим подарком." },
     { icon: "flower", title: "Цветы",
       text: "Пожалуйста, не дарите нам цветы — мы не успеем насладиться их красотой." },
     { icon: "spark", title: "Сюрпризы",
@@ -49,18 +47,16 @@ const CONFIG = {
 
   rsvp: {
     deadline: "31 января 2027 г.",
-    endpoint: "https://formsubmit.co/ajax/pvay007@yandex.ru",                    // или "https://formsubmit.co/ajax/почта@..." для GitHub Pages
+    endpoint: "https://script.google.com/macros/s/AKfycby1620TDI7twdV3tw8gmWsT712zWiaM_f3_6c8UcdjfBxAvZpBXCmUytjcUU_zj0QUC/exec",
     extraQuestions: [
-      { type: "checkbox", label: "Какой алкоголь Вы пьете?",
-        options: ["Шампанское", "Вино", "Крепкие напитки", "Пиво", "Не пью алкоголь"],
-        exclusive: "Не пью алкоголь" },      // этот вариант снимает остальные галочки
+      { type: "text", label: "Какой алкоголь Вы пьете?" },
       { type: "text", label: "Есть ли у Вас аллергия? Если да, то на что?" }
     ]
   },
 
   contactsText: "Если у Вас возникли какие-то вопросы, можете обращаться ко мне или к нашему организатору Инне.",
   contacts: [
-    { name: "Яна",  role: "невеста",     phone: "" },  // ⚠️ Яна пришлёт номера — впиши сюда
+    { name: "Яна",  role: "невеста",     phone: "" },  // ⚠️ впиши реальные номера, когда Яна пришлёт
     { name: "Инна", role: "организатор", phone: "" }
   ]
 };
