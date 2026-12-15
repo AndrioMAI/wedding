@@ -1,0 +1,170 @@
+:root{
+  --bg:#faf6ee; --bg-alt:#f7ebe5;
+  --sage:#a9b7a2; --rose:#d9a7a0; --peach:#f0c9ad; --lilac:#c9b8d4;
+  --text:#6b5b4e; --envelope:#aab8a3; --seal:#c9a06a;
+  --sage-soft:rgba(169,183,162,.25);
+  --line:color-mix(in srgb,var(--text) 45%,transparent);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-color:var(--sage) var(--bg);scrollbar-width:thin}
+html,body{overflow-x:hidden}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--sage);border-radius:8px;border:2px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:var(--rose)}
+body{background:var(--bg);color:var(--text);font:300 17px/1.65 "Montserrat",sans-serif;letter-spacing:.02em}
+body.locked{overflow:hidden;height:100vh}
+img{display:block;max-width:100%}
+.script{font-family:"Great Vibes","Marck Script",cursive;font-weight:400;line-height:1.25}
+section{padding:70px 24px;text-align:center}
+section>*{max-width:640px;margin-left:auto;margin-right:auto}
+main section:nth-of-type(even){background:var(--bg-alt)}
+h2.script{font-size:clamp(2.4rem,9vw,3.4rem);margin-bottom:26px}
+h2.script::after{content:"";display:block;width:70px;height:2px;margin:14px auto 0;
+  background:linear-gradient(90deg,var(--rose),var(--peach));transform:scaleX(0);transition:transform .9s ease .3s}
+h2.visible::after,.visible h2.script::after{transform:scaleX(1)}
+p{margin-bottom:14px}
+#invitationText{white-space:pre-line}
+
+/* Появление при скролле */
+.reveal,.zoom{opacity:0;transition:opacity .9s ease,transform .9s ease}
+.reveal{transform:translateY(28px)}
+.zoom{transform:scale(.93)}
+.visible{opacity:1;transform:none}
+
+/* ===== Конверт и печать ===== */
+#petals{position:fixed;inset:0;z-index:3;pointer-events:none}
+#envelope{position:fixed;inset:0;z-index:50;background:var(--envelope);display:flex;align-items:center;justify-content:center;
+  transition:transform 1s cubic-bezier(.7,0,.3,1) .35s,visibility 0s 1.4s}
+#envelope .folds{position:absolute;inset:0;width:100%;height:100%}
+#envelope .folds path{stroke:rgba(0,0,0,.14);stroke-width:1;vector-effect:non-scaling-stroke}
+#seal{position:relative;width:118px;height:118px;border:none;cursor:pointer;
+  border-radius:48% 52% 50% 50%/52% 48% 52% 48%;
+  background:radial-gradient(circle at 35% 30%,#e2c294,var(--seal) 55%,#9c7644);
+  box-shadow:0 8px 22px rgba(0,0,0,.35),inset 0 2px 5px rgba(255,255,255,.45),inset 0 -5px 9px rgba(0,0,0,.28);
+  color:#6d4f2a;font:500 .68rem "Montserrat",sans-serif;letter-spacing:.22em;text-transform:uppercase;
+  animation:sealBeat 2.2s ease-in-out infinite;transition:transform .45s ease,opacity .45s ease}
+#seal::before{content:"";position:absolute;inset:11px;border-radius:inherit;border:1.5px solid rgba(109,79,42,.45)}
+#seal span{position:relative}
+#seal:hover{animation-play-state:paused;transform:scale(1.08)}
+@keyframes sealBeat{0%,100%{transform:scale(1)}12%{transform:scale(1.07)}24%{transform:scale(1)}36%{transform:scale(1.05)}48%{transform:scale(1)}}
+#envelope.opened{transform:translateY(-102%);visibility:hidden}
+#envelope.opened #seal{transform:scale(1.6) rotate(10deg);opacity:0;animation:none}
+
+/* ===== Главная (шрифт обложки — Cormorant, капс с разрядкой) ===== */
+#hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;
+  background:linear-gradient(160deg,var(--peach),var(--rose) 55%,var(--sage))}
+#hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenburns 26s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.1)}}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.45))}
+.hero-names{position:absolute;left:0;right:0;bottom:11%;z-index:1;text-align:center;color:#fff;padding:0 16px}
+#heroNames,#heroDate{opacity:0}
+#heroNames{font-family:"Cormorant",serif;font-weight:400;text-transform:uppercase;letter-spacing:.16em;
+  font-size:clamp(1.9rem,7.6vw,3.6rem);line-height:1.3;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.4)}
+#heroDate{font-family:"Cormorant",serif;font-weight:300;font-size:1.5rem;letter-spacing:.4em;text-indent:.4em;
+  margin-top:12px;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+body.opened #heroNames{animation:riseIn 1.2s .5s ease both}
+body.opened #heroDate{animation:riseIn 1.2s 1s ease both}
+@keyframes riseIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.scroll-hint{position:absolute;left:50%;bottom:22px;z-index:1;width:14px;height:14px;
+  border-right:2px solid #fff;border-bottom:2px solid #fff;opacity:.85;
+  transform:translateX(-50%) rotate(45deg);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateX(-50%) translateY(8px) rotate(45deg)}}
+
+/* ===== Календарь ===== */
+#calendar{display:grid;grid-template-columns:repeat(3,1fr);max-width:420px;margin:34px auto 0;border:1px solid var(--line)}
+.cal-col+.cal-col{border-left:1px solid var(--line)}
+.cal-wd{padding:10px 4px;font-size:.62rem;text-transform:uppercase;letter-spacing:.18em;border-bottom:1px solid var(--line)}
+.cal-body{position:relative;padding:14px 4px 18px}
+.cal-m{display:block;font-size:.72rem;opacity:.65}
+.cal-d{display:block;font-size:2.6rem;font-weight:300;line-height:1.15}
+.cal-circle{position:absolute;left:50%;top:50%;width:104px;height:126px;overflow:visible;
+  transform:translate(-50%,-52%) rotate(-4deg);pointer-events:none}
+.cal-circle path{fill:none;stroke:color-mix(in srgb,var(--sage) 65%,var(--text));stroke-width:3.2;stroke-linecap:round;
+  stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s ease .4s}
+.cal-circle .c2{opacity:.45;stroke-width:2.4;transition-delay:.75s}
+.visible .cal-circle path{stroke-dashoffset:0}
+
+/* ===== Программа дня ===== */
+.prog{display:grid;gap:34px}
+.leaf{width:78px;display:block;margin:8px auto 0}
+.leaf path{fill:none;stroke:var(--sage);stroke-width:2;stroke-linecap:round}
+#progList{position:relative;text-align:left;max-width:420px;width:100%;margin:0 auto}
+#progList::before{content:"";position:absolute;left:76px;top:10px;bottom:10px;width:1px;background:var(--line)}
+.p-item{position:relative;display:grid;grid-template-columns:76px 1fr;padding:13px 0}
+.p-item::before{content:"";position:absolute;left:72px;top:21px;width:9px;height:9px;border-radius:50%;
+  background:var(--sage);box-shadow:0 0 0 3px var(--bg-alt)}
+.p-time{text-align:right;padding:2px 22px 0 0;font-weight:500;font-size:.95rem}
+.p-info{padding-left:20px}
+.p-title{font-weight:500}
+.p-sub{font-size:.8rem;opacity:.65;margin-top:2px}
+@media (min-width:760px){
+  .prog{grid-template-columns:1fr 1.2fr;align-items:center;text-align:left}
+  .prog-head h2.script{text-align:left}
+  .prog-head h2.script::after{margin-left:0}
+  .leaf{margin:8px 0 0}
+}
+
+/* ===== Место ===== */
+#venueName{font-weight:500;font-size:1.25rem;margin-bottom:6px}
+#venueAddress{margin-bottom:30px}
+#routeBtn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:158px;height:158px;border-radius:50%;
+  background:var(--sage);color:var(--text);font-weight:500;text-decoration:none;text-transform:uppercase;
+  font-size:.72rem;letter-spacing:.18em;line-height:1.7;box-shadow:0 0 0 16px var(--sage-soft);margin-bottom:44px}
+#routeBtn::after{content:"";position:absolute;inset:-16px;border-radius:50%;border:2px solid var(--sage);
+  opacity:0;animation:ripple 2.6s ease-out infinite}
+@keyframes ripple{0%{transform:scale(.85);opacity:.7}70%{transform:scale(1.18);opacity:0}100%{opacity:0}}
+#venuePhoto{width:100%;border-radius:6px}
+
+/* ===== Дресс-код ===== */
+#palette{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:22px}
+#palette i{width:46px;height:46px;border-radius:50%;border:1px solid rgba(0,0,0,.08);
+  transform:scale(0);transition:transform .55s cubic-bezier(.34,1.56,.64,1)}
+.visible #palette i{transform:scale(1)}
+
+/* ===== Детали ===== */
+#detailsList .d{margin-bottom:40px}
+#detailsList .d:last-child{margin-bottom:0}
+#detailsList h3{font-size:1.9rem;margin-bottom:8px}
+.d-icon{width:42px;height:42px;margin:0 auto 10px;display:block}
+.d-icon path,.d-icon rect,.d-icon circle{fill:none;stroke:var(--sage);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== Анкета ===== */
+#rsvpForm{text-align:left;margin-top:26px}
+.q{display:block;margin-bottom:26px;font-weight:400}
+.q input[type=text]{display:block;width:100%;border:none;border-bottom:1px solid rgba(107,91,78,.4);background:transparent;
+  padding:10px 2px;font:300 1rem "Montserrat",sans-serif;color:var(--text);outline:none;margin-top:6px}
+.q input[type=text]:focus{border-color:var(--rose)}
+.opt{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:300}
+.opt input{width:20px;height:20px;accent-color:var(--rose)}
+.hp{position:absolute;left:-9999px;opacity:0;height:0}
+#sendBtn{display:block;margin:34px auto 0;border:none;cursor:pointer;background:var(--rose);color:var(--text);
+  padding:16px 52px;border-radius:40px;font:500 .8rem "Montserrat",sans-serif;letter-spacing:.2em;text-transform:uppercase;
+  transition:transform .3s ease,filter .3s ease}
+#sendBtn:hover{transform:translateY(-2px);filter:brightness(.96)}
+#sendBtn:disabled{opacity:.6;cursor:wait}
+.consent{font-size:.72rem;opacity:.6;text-align:center;margin-top:18px}
+#formStatus{text-align:center;margin-top:14px;min-height:1.4em}
+#formStatus.ok{color:var(--sage)}
+#formStatus.err{color:#a4553f}
+.confetti{position:fixed;z-index:60;pointer-events:none;font-size:18px}
+
+/* ===== Контакты / футер ===== */
+#contactsList{display:grid;gap:28px;margin-top:10px}
+@media (min-width:560px){#contactsList{grid-template-columns:1fr 1fr}}
+.contact{display:flex;flex-direction:column;align-items:center;gap:2px}
+.c-name{font-size:2rem}
+.c-role{font-size:.68rem;text-transform:uppercase;letter-spacing:.22em;color:var(--rose)}
+.c-phone{color:var(--text);text-decoration:none;font-weight:400;margin-top:6px;transition:color .3s}
+.c-phone:hover{color:var(--rose)}
+footer{text-align:center;padding:30px 20px 60px}
+#footerNames{font-size:2.4rem;color:var(--rose)}
+#footerDate{letter-spacing:.25em;margin-top:6px;font-size:.9rem}
+
+@media (max-width:480px){
+  .cal-circle{width:92px;height:112px}
+  .cal-d{font-size:2.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}

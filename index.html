@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Александр & Яна — приглашение на свадьбу</title>
+<meta property="og:title" content="Приглашение на свадьбу — Александр и Яна">
+<meta property="og:description" content="20 августа 2027 · будем ждать вас!">
+<meta property="og:image" content="img/couple.jpg"> <!-- после запуска укажи полный адрес: https://домен/img/couple.jpg -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400;500&family=Great+Vibes&family=Marck+Script&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<!-- Конверт -->
+<div id="envelope">
+  <svg class="folds" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0 L100 100 M100 0 L0 100" fill="none"/>
+  </svg>
+  <button id="seal" aria-label="Открыть приглашение"><span>нажмите</span></button>
+</div>
+
+<!-- Главная: фото, имена, дата -->
+<header id="hero">
+  <img id="heroPhoto" alt="">
+  <div class="hero-names">
+    <div id="heroNames"></div>
+    <div id="heroDate"></div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"></div>
+</header>
+
+<main>
+  <!-- Приглашение + календарь -->
+  <section id="invite" class="reveal">
+    <h2 id="greeting" class="script"></h2>
+    <p id="invitationText"></p>
+    <div id="calendar" class="reveal"></div>
+  </section>
+
+  <!-- Программа дня -->
+  <section id="timing">
+    <div class="prog reveal">
+      <div class="prog-head">
+        <h2 class="script">Программа дня</h2>
+        <svg class="leaf" viewBox="0 0 100 40" aria-hidden="true">
+          <path d="M6 30 C34 26 66 22 94 12"/>
+          <path d="M30 27 C28 20 32 14 40 12 C40 20 36 25 30 27"/>
+          <path d="M52 23 C50 16 54 10 62 8 C62 16 58 21 52 23"/>
+          <path d="M74 18 C72 12 76 6 84 5 C84 12 80 16 74 18"/>
+        </svg>
+      </div>
+      <div id="progList"></div>
+    </div>
+  </section>
+
+  <!-- Место проведения -->
+  <section id="venue" class="reveal">
+    <h2 class="script">Место проведения</h2>
+    <div id="venueName"></div>
+    <div id="venueAddress"></div>
+    <a id="routeBtn" target="_blank" rel="noopener">построить<br>маршрут</a>
+    <img id="venuePhoto" class="zoom" loading="lazy" alt="Место проведения">
+  </section>
+
+  <!-- Дресс-код -->
+  <section id="dresscode" class="reveal">
+    <h2 class="script">Дресс-код</h2>
+    <p id="dressText"></p>
+    <div id="palette"></div>
+  </section>
+
+  <!-- Детали -->
+  <section id="details">
+    <h2 class="script reveal">Детали</h2>
+    <div id="detailsList"></div>
+  </section>
+
+  <!-- Анкета -->
+  <section id="rsvp" class="reveal">
+    <h2 class="script">Анкета</h2>
+    <p>Пожалуйста, заполните анкету до <b id="deadline"></b>.</p>
+    <p>Просим вас ответить на несколько вопросов.</p>
+    <form id="rsvpForm">
+      <label class="q">Ваша фамилия и имя
+        <input type="text" name="name" placeholder="Ваш ответ" required maxlength="120">
+      </label>
+      <div class="q">Подтверждаете ли Вы свое присутствие?
+        <label class="opt"><input type="radio" name="attendance" value="Да" required> Да</label>
+        <label class="opt"><input type="radio" name="attendance" value="Нет"> Нет</label>
+      </div>
+      <div id="extraQuestions"></div>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off">
+      <button type="submit" id="sendBtn">Отправить</button>
+      <p class="consent">Отправляя анкету, вы соглашаетесь на обработку персональных данных.</p>
+      <p id="formStatus" role="status"></p>
+    </form>
+  </section>
+
+  <!-- Контакты -->
+  <section id="contacts" class="reveal">
+    <h2 class="script">Контакты</h2>
+    <p id="contactsText"></p>
+    <div id="contactsList"></div>
+  </section>
+</main>
+
+<footer>
+  <div id="footerNames" class="script"></div>
+  <div id="footerDate"></div>
+</footer>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
