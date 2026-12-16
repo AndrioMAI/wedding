@@ -13,6 +13,52 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400;500&family=Great+Vibes&family=Marck+Script&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<!-- Кружочки цветовой гаммы чуть ярче (только #palette). Остальное без изменений. -->
+<style>
+  #palette{filter:saturate(1.38) brightness(1.05);}
+</style>
+<!-- Контакты: карточки в стилистике приглашения. Только блок #contacts. -->
+<style>
+  /* скрываем дублирующую верхнюю строку «Яна / Инна», которую рисует script.js из config */
+  #contacts #contactsList{display:none !important;}
+
+  #contacts .contacts-intro{
+    max-width:560px;margin:26px auto 0;font-family:'Montserrat',sans-serif;font-weight:300;
+    font-size:clamp(.95rem,2.5vw,1.05rem);letter-spacing:.03em;line-height:1.9;color:#6E6E60;text-align:center;
+  }
+  #contacts .contacts-cards{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;
+    max-width:640px;margin:34px auto 0;
+  }
+  #contacts .contact-card{
+    background:#FCF9F1;border:1px solid rgba(140,134,54,.22);border-radius:10px;
+    padding:30px 22px 26px;text-align:center;
+    box-shadow:0 16px 40px -28px rgba(60,60,40,.45);
+    transition:transform .35s cubic-bezier(.2,.7,.2,1.3),box-shadow .35s;
+  }
+  #contacts .contact-card:hover{transform:translateY(-5px);box-shadow:0 24px 50px -26px rgba(60,60,40,.5);}
+  #contacts .contact-card h3{
+    font-family:'Marck Script',cursive;font-weight:400;font-size:2.1rem;color:#2E2E26;line-height:1.2;
+  }
+  #contacts .contact-card .role{
+    display:block;font-family:'Montserrat',sans-serif;font-weight:400;font-size:.66rem;
+    letter-spacing:.3em;text-transform:uppercase;color:#9C9C8C;margin:8px 0 18px;
+  }
+  #contacts .contact-card .tel{
+    display:block;font-family:'Cormorant',serif;font-weight:500;font-size:1.4rem;
+    letter-spacing:.05em;color:#6E6E60;text-decoration:none;transition:color .25s;
+  }
+  #contacts .contact-card .tel:hover{color:#8C8636;}
+  #contacts .contact-card .tg{
+    display:inline-flex;align-items:center;gap:8px;margin-top:16px;
+    font-family:'Montserrat',sans-serif;font-weight:400;font-size:.78rem;letter-spacing:.08em;
+    color:#8C8636;border:1px solid rgba(140,134,54,.35);border-radius:999px;padding:9px 18px;
+    text-decoration:none;transition:background .25s,transform .25s;
+  }
+  #contacts .contact-card .tg:hover{background:rgba(168,162,74,.12);transform:translateY(-1px);}
+  #contacts .contact-card .tg svg{width:15px;height:15px;flex:none;}
+  @media(max-width:520px){#contacts .contacts-cards{grid-template-columns:1fr;}}
+</style>
 </head>
 <body class="locked">
 
@@ -24,7 +70,7 @@
     <path d="M0 0 L100 100 M100 0 L0 100" fill="none"/>
   </svg>
 
-<button id="seal" aria-label="Открыть приглашение">
+ <button id="seal" aria-label="Открыть приглашение">
   <svg viewBox="0 0 200 200" aria-hidden="true">
     <defs>
       <!-- Основной градиент воска: мягкий тёплый свет сверху-слева как на фото -->
@@ -242,6 +288,29 @@
     <h2 class="script">Контакты</h2>
     <p id="contactsText"></p>
     <div id="contactsList"></div>
+
+    <!-- добавленные контакты -->
+    <p class="contacts-intro">По любым вопросам подготовки и дня свадьбы — звоните или пишите, мы всегда на связи.</p>
+    <div class="contacts-cards">
+      <article class="contact-card">
+        <h3 class="script">Яна</h3>
+        <span class="role">невеста</span>
+        <a class="tel" href="tel:+79774096329">+7 (977) 409-63-29</a>
+        <a class="tg" href="https://t.me/yna_nt" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 2.9 11.9c-.9.35-.88 1.65.03 1.97l4.6 1.6 1.77 5.3c.28.83 1.35 1.02 1.9.34l2.5-3.06 4.66 3.42c.7.51 1.7.13 1.88-.72l3.02-14.9c.2-.98-.75-1.75-1.66-1.4Z"/></svg>
+          @yna_nt
+        </a>
+      </article>
+      <article class="contact-card">
+        <h3 class="script">Инна</h3>
+        <span class="role">организатор</span>
+        <a class="tel" href="tel:+79254932053">+7 (925) 493-20-53</a>
+        <a class="tg" href="https://t.me/mist314" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 2.9 11.9c-.9.35-.88 1.65.03 1.97l4.6 1.6 1.77 5.3c.28.83 1.35 1.02 1.9.34l2.5-3.06 4.66 3.42c.7.51 1.7.13 1.88-.72l3.02-14.9c.2-.98-.75-1.75-1.66-1.4Z"/></svg>
+          @mist314
+        </a>
+      </article>
+    </div>
   </section>
 </main>
 
@@ -252,5 +321,21 @@
 
 <script src="config.js"></script>
 <script src="script.js"></script>
+<script>
+/* Гарантия: секция «Контакты» видима, даже если config.js/script.js скрывают её при пустом списке.
+   Трогаем только #contacts. */
+(function(){
+  var s=document.getElementById('contacts');
+  function show(){
+    if(!s)return;
+    var hidden = s.style.display==='none' || s.hasAttribute('hidden') || s.classList.contains('hidden');
+    if(hidden){ s.style.display=''; s.removeAttribute('hidden'); s.classList.remove('hidden'); }
+  }
+  show();
+  if(window.MutationObserver && s){
+    new MutationObserver(show).observe(s,{attributes:true,attributeFilter:['style','class','hidden']});
+  }
+})();
+</script>
 </body>
 </html>
