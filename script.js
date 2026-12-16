@@ -5,9 +5,10 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rs = document.documentElement.style, T = CONFIG.theme;
 rs.setProperty('--bg', T.bg);
 rs.setProperty('--sage', T.sage);
-rs.setProperty('--rose', T.rose);
-rs.setProperty('--peach', T.peach);
-rs.setProperty('--lilac', T.lilac);
+rs.setProperty('--olive', T.olive);
+rs.setProperty('--beige', T.beige);
+rs.setProperty('--beige-deep', T.beigeDeep);
+rs.setProperty('--tan', T.tan);
 rs.setProperty('--text', T.text);
 rs.setProperty('--envelope', T.envelope);
 rs.setProperty('--seal', T.seal);
@@ -120,14 +121,14 @@ $('#deadline').textContent = CONFIG.rsvp.deadline;
   $('#extraQuestions').appendChild(wrap);
 });
 
-/* ---- Падающие лепестки ---- */
+/* ---- Падающие лепестки: только бежевый и оливковый ---- */
 function startPetals() {
   if (reduceMotion) return;
   const cv = $('#petals'), ctx = cv.getContext('2d');
   let W, H;
   const resize = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
   resize(); addEventListener('resize', resize);
-  const colors = [T.rose, T.peach, T.lilac, T.sage, '#e8c7c2'];
+  const colors = [T.beige, T.beigeDeep, T.tan, T.sage, T.olive, '#9aa06a'];
   const P = Array.from({ length: 14 }, () => ({
     x: Math.random() * W, y: Math.random() * H - H,
     r: 5 + Math.random() * 7, s: .4 + Math.random() * .8,
@@ -174,11 +175,11 @@ const io = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: .15 });
 document.querySelectorAll('.reveal,.zoom').forEach(el => io.observe(el));
 
-/* ---- Салют из сердечек ---- */
+/* ---- Салют из сердечек: бежево-оливковая гамма ---- */
 function confetti(el) {
   if (reduceMotion) return;
   const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy2 = r.top + r.height / 2;
-  const colors = [T.sage, T.rose, T.peach, T.lilac];
+  const colors = [T.sage, T.olive, T.beigeDeep, T.tan];
   for (let i = 0; i < 16; i++) {
     const s = document.createElement('span');
     s.className = 'confetti'; s.textContent = '♥';

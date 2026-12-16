@@ -1,3 +1,4 @@
+/* ====== СВАДЬБА АЛЕКСАНДРА И ЯНЫ · 20.08.2027 ====== */
 const CONFIG = {
   heroNames: "Александр и Яна",
   coupleNames: "Александр и Яна",
@@ -11,12 +12,13 @@ const CONFIG = {
 
   theme: {
     bg: "#faf6ee",        // единый бежевый фон всех секций
-    sage: "#a9b7a2",
-    rose: "#d9a7a0",
-    peach: "#f0c9ad",
-    lilac: "#c9b8d4",
-    text: "#000000",      // весь текст чёрный
-    envelope: "#808000",  // оливковый конверт (get-color.ru / Оливковый)
+    sage: "#a9b7a2",      // оливково-зелёный (кнопки, точки, иконки)
+    olive: "#808000",     // оливковый акцент (лепестки, сердечки)
+    beige: "#e9dfc6",     // бежевый светлый (лепестки)
+    beigeDeep: "#d8c7a4", // бежевый глубокий (лепестки)
+    tan: "#c9b58c",       // песочный (лепестки)
+    text: "#000000",      // весь текст и подчёркивания-«палки» чёрные
+    envelope: "#808000",  // оливковый конверт
     seal: "#c9a06a"       // сургуч
   },
 
@@ -36,7 +38,7 @@ const CONFIG = {
 
   dressCode: {
     text: "Мы будем рады, если Вы поддержите нашу цветовую гамму. И конечно, мои дорогие и красивые дамы, попрошу Вас воздержаться от использования белых цветов в Ваших образах.",
-    colors: ["#b9bdbf", "#a9c3d2", "#4a4f38", "#2f2f2f", "#7a7d4a", "#d6c3a5", "#b5c0a8", "#e8cfc4", "#c49a94", "#8a5f45"]
+    colors: ["#b9bdbf", "#a9c3d2", "#4a4f38", "#2f2f2f", "#7a7d4a", "#d6c3a5", "#b5c0a8", "#e9dfc6", "#9aa06a", "#8a5f45"]
   },
 
   details: [
@@ -50,7 +52,7 @@ const CONFIG = {
 
   rsvp: {
     deadline: "31 января 2027 г.",
-    endpoint: "https://script.google.com/macros/s/AKfycby1620TDI7twdV3tw8gmWsT712zWiaM_f3_6c8UcdjfBxAvZpBXCmUytjcUU_zj0QUC/exec",
+    endpoint: "https://script.google.com/macros/s/AKfycby1620TDI7twdV3tw8gmWsT712zWiaM_f3_6c8UcdjfBxAvZpBXCmUytjcUU_zj0QUC/exec", // оставь здесь рабочий URL своего Apps Script из текущей версии файла
     extraQuestions: [
       { type: "text", label: "Какой алкоголь Вы пьете?" },
       { type: "text", label: "Есть ли у Вас аллергия? Если да, то на что?" }
