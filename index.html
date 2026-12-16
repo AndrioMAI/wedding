@@ -7,7 +7,7 @@
 <title>Александр & Яна — приглашение на свадьбу</title>
 <meta property="og:title" content="Приглашение на свадьбу — Александр и Яна">
 <meta property="og:description" content="20 августа 2027 · будем ждать вас!">
-<meta property="og:image" content="img/couple.jpg"> <!-- после запуска укажи полный адрес: https://домен/img/couple.jpg -->
+<meta property="og:image" content="img/couple.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +23,140 @@
   <svg class="folds" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 0 L100 100 M100 0 L0 100" fill="none"/>
   </svg>
-  <button id="seal" aria-label="Открыть приглашение"><span>нажмите</span></button>
+<button id="seal" aria-label="Открыть приглашение">
+  <svg viewBox="0 0 200 200" aria-hidden="true">
+    <defs>
+      <!-- Основной градиент воска: мягкий тёплый свет сверху-слева как на фото -->
+      <radialGradient id="waxG" gradientUnits="userSpaceOnUse" cx="74" cy="62" r="128">
+        <stop offset="0%" stop-color="#f1e0c2"/>
+        <stop offset="28%" stop-color="#dec7a2"/>
+        <stop offset="62%" stop-color="#c8af86"/>
+        <stop offset="86%" stop-color="#b3976c"/>
+        <stop offset="100%" stop-color="#987c52"/>
+      </radialGradient>
+
+      <!-- Внутреннее матовое поле -->
+      <radialGradient id="waxInner" gradientUnits="userSpaceOnUse" cx="90" cy="82" r="70">
+        <stop offset="0%" stop-color="#d2ba91"/>
+        <stop offset="62%" stop-color="#cab187"/>
+        <stop offset="100%" stop-color="#bfa57b"/>
+      </radialGradient>
+
+      <!-- Едва заметная органическая неровность кромки -->
+      <filter id="waxRough" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="11" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+
+      <!-- Тень печати на конверте -->
+      <filter id="waxShadow" x="-30%" y="-30%" width="160%" height="160%">
+        <feDropShadow dx="1.5" dy="4.5" stdDeviation="4.2" flood-color="#1b2215" flood-opacity="0.45"/>
+      </filter>
+
+      <!-- Мягкое размытие для объёмных бликов и теней воска -->
+      <filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
+        <feGaussianBlur stdDeviation="3"/>
+      </filter>
+      <filter id="softSm" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="1.3"/>
+      </filter>
+
+      <!-- Маски для раскалывания -->
+      <clipPath id="clipL">
+        <path d="M-20 -20 H100 L92 52 L108 78 L94 104 L110 132 L98 178 L104 220 H-20 Z"/>
+      </clipPath>
+      <clipPath id="clipR">
+        <path d="M220 -20 H100 L92 52 L108 78 L94 104 L110 132 L98 178 L104 220 H220 Z"/>
+      </clipPath>
+
+      <!-- Силуэт печати: плавная капля воска по контуру фото -->
+      <path id="outerPath" d="
+        M 97 21.2
+        C 124.5 19.2, 154.5 31.2, 170.5 57.2
+        C 182.2 76.8, 182.8 101.8, 172.6 127.2
+        C 163.5 150.2, 142 169.2, 113 175.8
+        C 87 181.3, 57.5 172.8, 38 153.2
+        C 21.2 136.2, 16.2 108.5, 22.8 81.2
+        C 28.8 56.2, 47.5 33.8, 74 25.2
+        C 81.5 22.8, 89.5 21.6, 97 21.2 Z"/>
+
+      <g id="waxArt" transform="rotate(-0.8 100 100)">
+        <!-- Основа воска -->
+        <g filter="url(#waxRough)">
+          <use href="#outerPath" fill="url(#waxG)"/>
+          <use href="#outerPath" fill="none" stroke="#8d7248" stroke-opacity=".26" stroke-width="1"/>
+        </g>
+
+        <!-- Объём более тонкого внешнего валика -->
+        <path d="M 35 70 C 48 41, 76 26, 108 25.5" fill="none" stroke="#f9edd6" stroke-opacity=".65" stroke-width="5.2" stroke-linecap="round" filter="url(#soft)"/>
+        <path d="M 25 97 C 27.5 64, 48 37, 81 26" fill="none" stroke="#fff6e5" stroke-opacity=".32" stroke-width="2.6" stroke-linecap="round" filter="url(#soft)"/>
+        <path d="M 168 129 C 155 157, 127 175, 93 175.5" fill="none" stroke="#765b34" stroke-opacity=".5" stroke-width="6.2" stroke-linecap="round" filter="url(#soft)"/>
+        <path d="M 176 94 C 177 125, 158 155, 127 170.5" fill="none" stroke="#694f2a" stroke-opacity=".28" stroke-width="3.2" stroke-linecap="round" filter="url(#soft)"/>
+
+        <!-- Внешний контурный кант-тень -->
+        <use href="#outerPath" fill="none" stroke="#5b4523" stroke-opacity=".3" stroke-width="1.4" filter="url(#softSm)"/>
+
+        <!-- Кольцевая канавка вокруг увеличенного центрального поля -->
+        <circle cx="100" cy="100" r="64.2" fill="#9c8056"/>
+        <!-- Тень в верхней части канавки -->
+        <path d="M 37.5 90 C 43.5 61.5, 69.5 37.5, 101.5 35 C 120 34, 138.5 40.5, 153 54" fill="none" stroke="#644b29" stroke-opacity=".72" stroke-width="4.6" stroke-linecap="round" filter="url(#soft)"/>
+        <!-- Блик в нижней части канавки -->
+        <path d="M 42.5 115 C 53 143.5, 81 163.5, 112.5 164 C 131 164, 147.5 155.5, 158 141" fill="none" stroke="#eddbb8" stroke-opacity=".72" stroke-width="4.2" stroke-linecap="round" filter="url(#soft)"/>
+
+        <!-- Центральное плоское поле (увеличено) -->
+        <circle cx="100" cy="100" r="60.8" fill="url(#waxInner)"/>
+
+        <!-- Двойной ступенчатый бортик вокруг поля -->
+        <path d="M 44 78 A 60.8 60.8 0 0 1 144.5 67" fill="none" stroke="#856a42" stroke-opacity=".55" stroke-width="1.5" filter="url(#softSm)"/>
+        <path d="M 146 129 A 60.8 60.8 0 0 1 54 133.5" fill="none" stroke="#ead7b3" stroke-opacity=".62" stroke-width="1.3" filter="url(#softSm)"/>
+        <circle cx="100" cy="100" r="61.1" fill="none" stroke="#7b603a" stroke-opacity=".52" stroke-width="1.2"/>
+        <!-- Светлый внутренний ободок -->
+        <circle cx="100" cy="100" r="59.5" fill="none" stroke="#e7d4b0" stroke-opacity=".62" stroke-width="1"/>
+        <!-- Тонкая внутренняя линия оттиска -->
+        <circle cx="100" cy="100" r="58.2" fill="none" stroke="#967b53" stroke-opacity=".42" stroke-width="0.9"/>
+
+        <!-- Лёгкая светотень на самом внутреннем поле -->
+        <path d="M 51 79 C 63 61, 85 49.5, 109 50.5" fill="none" stroke="#886d45" stroke-opacity=".2" stroke-width="4" stroke-linecap="round" filter="url(#soft)"/>
+        <path d="M 59 133 C 78 148, 108 151, 135 137" fill="none" stroke="#eedbb7" stroke-opacity=".34" stroke-width="3.5" stroke-linecap="round" filter="url(#soft)"/>
+
+        <!-- НАДПИСЬ НАЖМИТЕ (яркая, контрастная) -->
+        <!-- Тёмная верхняя стенка углубления -->
+        <text x="100" y="102.9" text-anchor="middle"
+              font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" font-size="15.8" font-weight="700"
+              letter-spacing="1.7" textLength="90" lengthAdjust="spacingAndGlyphs"
+              fill="#452f15" opacity="1">НАЖМИТЕ</text>
+
+        <!-- Яркий светлый нижний срез букв -->
+        <text x="100" y="106.5" text-anchor="middle"
+              font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" font-size="15.8" font-weight="700"
+              letter-spacing="1.7" textLength="90" lengthAdjust="spacingAndGlyphs"
+              fill="#fffaf0" opacity="1">НАЖМИТЕ</text>
+
+        <!-- Основное светлое тело/фаска надписи -->
+        <text x="100" y="104.8" text-anchor="middle"
+              font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" font-size="15.8" font-weight="700"
+              letter-spacing="1.7" textLength="90" lengthAdjust="spacingAndGlyphs"
+              fill="#fff3da" opacity="1">НАЖМИТЕ</text>
+      </g>
+    </defs>
+
+    <!-- Группа печати с тенью -->
+    <g filter="url(#waxShadow)">
+      <g class="shard shardL" clip-path="url(#clipL)"><use href="#waxArt"/></g>
+      <g class="shard shardR" clip-path="url(#clipR)"><use href="#waxArt"/></g>
+    </g>
+
+    <!-- Трещина и осколки (сохранены для анимации) -->
+    <path class="crack" opacity="0" d="M100 24 L92 52 L108 78 L94 104 L110 132 L98 178" fill="none" stroke="#6d5431" stroke-width="2.4" stroke-linecap="round"/>
+    <g class="frags" fill="url(#waxG)">
+      <circle class="f1" opacity="0" cx="96" cy="60" r="4"/>
+      <circle class="f2" opacity="0" cx="106" cy="92" r="3"/>
+      <circle class="f3" opacity="0" cx="97" cy="120" r="4.5"/>
+      <circle class="f4" opacity="0" cx="104" cy="150" r="3"/>
+      <circle class="f5" opacity="0" cx="100" cy="176" r="3.5"/>
+    </g>
+  </svg>
+</button>
 </div>
 
 <!-- Главная: фото, имена, дата -->

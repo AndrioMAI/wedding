@@ -1,7 +1,7 @@
 :root{
-  --bg:#faf6ee; --bg-alt:#f7ebe5;
+  --bg:#faf6ee;
   --sage:#a9b7a2; --rose:#d9a7a0; --peach:#f0c9ad; --lilac:#c9b8d4;
-  --text:#6b5b4e; --envelope:#aab8a3; --seal:#c9a06a;
+  --text:#000000; --envelope:#808000; --seal:#c9a06a;
   --sage-soft:rgba(169,183,162,.25);
   --line:color-mix(in srgb,var(--text) 45%,transparent);
 }
@@ -16,9 +16,8 @@ body{background:var(--bg);color:var(--text);font:300 17px/1.65 "Montserrat",sans
 body.locked{overflow:hidden;height:100vh}
 img{display:block;max-width:100%}
 .script{font-family:"Great Vibes","Marck Script",cursive;font-weight:400;line-height:1.25}
-section{padding:70px 24px;text-align:center}
+section{padding:70px 24px;text-align:center;background:var(--bg)}
 section>*{max-width:640px;margin-left:auto;margin-right:auto}
-main section:nth-of-type(even){background:var(--bg-alt)}
 h2.script{font-size:clamp(2.4rem,9vw,3.4rem);margin-bottom:26px}
 h2.script::after{content:"";display:block;width:70px;height:2px;margin:14px auto 0;
   background:linear-gradient(90deg,var(--rose),var(--peach));transform:scaleX(0);transition:transform .9s ease .3s}
@@ -32,26 +31,36 @@ p{margin-bottom:14px}
 .zoom{transform:scale(.93)}
 .visible{opacity:1;transform:none}
 
-/* ===== Конверт и печать ===== */
+/* ===== Конверт и сургучная печать ===== */
 #petals{position:fixed;inset:0;z-index:3;pointer-events:none}
 #envelope{position:fixed;inset:0;z-index:50;background:var(--envelope);display:flex;align-items:center;justify-content:center;
-  transition:transform 1s cubic-bezier(.7,0,.3,1) .35s,visibility 0s 1.4s}
+  transition:transform 1s cubic-bezier(.7,0,.3,1) .55s,visibility 0s 1.7s}
 #envelope .folds{position:absolute;inset:0;width:100%;height:100%}
-#envelope .folds path{stroke:rgba(0,0,0,.14);stroke-width:1;vector-effect:non-scaling-stroke}
-#seal{position:relative;width:118px;height:118px;border:none;cursor:pointer;
-  border-radius:48% 52% 50% 50%/52% 48% 52% 48%;
-  background:radial-gradient(circle at 35% 30%,#e2c294,var(--seal) 55%,#9c7644);
-  box-shadow:0 8px 22px rgba(0,0,0,.35),inset 0 2px 5px rgba(255,255,255,.45),inset 0 -5px 9px rgba(0,0,0,.28);
-  color:#6d4f2a;font:500 .68rem "Montserrat",sans-serif;letter-spacing:.22em;text-transform:uppercase;
-  animation:sealBeat 2.2s ease-in-out infinite;transition:transform .45s ease,opacity .45s ease}
-#seal::before{content:"";position:absolute;inset:11px;border-radius:inherit;border:1.5px solid rgba(109,79,42,.45)}
-#seal span{position:relative}
-#seal:hover{animation-play-state:paused;transform:scale(1.08)}
-@keyframes sealBeat{0%,100%{transform:scale(1)}12%{transform:scale(1.07)}24%{transform:scale(1)}36%{transform:scale(1.05)}48%{transform:scale(1)}}
+#envelope .folds path{stroke:rgba(0,0,0,.2);stroke-width:1;vector-effect:non-scaling-stroke}
+#seal{position:relative;width:158px;height:158px;border:none;background:transparent;cursor:pointer;padding:0;
+  animation:sealBeat 2.4s ease-in-out infinite;transition:transform .4s ease}
+#seal:hover{animation-play-state:paused;transform:scale(1.06) rotate(-2deg)}
+#seal svg{width:100%;height:100%;overflow:visible;display:block}
+#seal .shard{transform-box:fill-box;transform-origin:center;
+  transition:transform .8s cubic-bezier(.3,.7,.3,1) .1s,opacity .8s ease .1s}
+#seal .crack{opacity:0;transform-box:fill-box;transform-origin:center}
+#seal .frags circle{opacity:0;transform-box:fill-box;transform-origin:center}
+#seal.cracked{animation:none;pointer-events:none}
+#seal.cracked .shardL{transform:translate(-34px,16px) rotate(-17deg);opacity:0}
+#seal.cracked .shardR{transform:translate(30px,20px) rotate(15deg);opacity:0}
+#seal.cracked .crack{animation:crackShow .95s ease forwards}
+#seal.cracked .frags circle{animation:frag .85s ease-out .08s forwards}
+#seal.cracked .f1{--fx:-40px;--fy:-30px;--fr:-140deg}
+#seal.cracked .f2{--fx:36px;--fy:-14px;--fr:120deg}
+#seal.cracked .f3{--fx:-30px;--fy:26px;--fr:-90deg}
+#seal.cracked .f4{--fx:42px;--fy:30px;--fr:160deg}
+#seal.cracked .f5{--fx:8px;--fy:48px;--fr:60deg}
+@keyframes crackShow{0%{opacity:0}12%{opacity:1}55%{opacity:1}100%{opacity:0}}
+@keyframes frag{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}}
+@keyframes sealBeat{0%,100%{transform:scale(1)}12%{transform:scale(1.05)}24%{transform:scale(1)}36%{transform:scale(1.035)}48%{transform:scale(1)}}
 #envelope.opened{transform:translateY(-102%);visibility:hidden}
-#envelope.opened #seal{transform:scale(1.6) rotate(10deg);opacity:0;animation:none}
 
-/* ===== Главная (шрифт обложки — Cormorant, капс с разрядкой) ===== */
+/* ===== Главная ===== */
 #hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;
   background:linear-gradient(160deg,var(--peach),var(--rose) 55%,var(--sage))}
 #hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenburns 26s ease-in-out infinite alternate}
@@ -76,7 +85,7 @@ body.opened #heroDate{animation:riseIn 1.2s 1s ease both}
 .cal-col+.cal-col{border-left:1px solid var(--line)}
 .cal-wd{padding:10px 4px;font-size:.62rem;text-transform:uppercase;letter-spacing:.18em;border-bottom:1px solid var(--line)}
 .cal-body{position:relative;padding:14px 4px 18px}
-.cal-m{display:block;font-size:.72rem;opacity:.65}
+.cal-m{display:block;font-size:.72rem}
 .cal-d{display:block;font-size:2.6rem;font-weight:300;line-height:1.15}
 .cal-circle{position:absolute;left:50%;top:50%;width:104px;height:126px;overflow:visible;
   transform:translate(-50%,-52%) rotate(-4deg);pointer-events:none}
@@ -93,11 +102,11 @@ body.opened #heroDate{animation:riseIn 1.2s 1s ease both}
 #progList::before{content:"";position:absolute;left:76px;top:10px;bottom:10px;width:1px;background:var(--line)}
 .p-item{position:relative;display:grid;grid-template-columns:76px 1fr;padding:13px 0}
 .p-item::before{content:"";position:absolute;left:72px;top:21px;width:9px;height:9px;border-radius:50%;
-  background:var(--sage);box-shadow:0 0 0 3px var(--bg-alt)}
+  background:var(--sage);box-shadow:0 0 0 3px var(--bg)}
 .p-time{text-align:right;padding:2px 22px 0 0;font-weight:500;font-size:.95rem}
 .p-info{padding-left:20px}
 .p-title{font-weight:500}
-.p-sub{font-size:.8rem;opacity:.65;margin-top:2px}
+.p-sub{font-size:.8rem;margin-top:2px}
 @media (min-width:760px){
   .prog{grid-template-columns:1fr 1.2fr;align-items:center;text-align:left}
   .prog-head h2.script{text-align:left}
@@ -118,7 +127,7 @@ body.opened #heroDate{animation:riseIn 1.2s 1s ease both}
 
 /* ===== Дресс-код ===== */
 #palette{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:22px}
-#palette i{width:46px;height:46px;border-radius:50%;border:1px solid rgba(0,0,0,.08);
+#palette i{width:46px;height:46px;border-radius:50%;border:1px solid rgba(0,0,0,.15);
   transform:scale(0);transition:transform .55s cubic-bezier(.34,1.56,.64,1)}
 .visible #palette i{transform:scale(1)}
 
@@ -132,8 +141,9 @@ body.opened #heroDate{animation:riseIn 1.2s 1s ease both}
 /* ===== Анкета ===== */
 #rsvpForm{text-align:left;margin-top:26px}
 .q{display:block;margin-bottom:26px;font-weight:400}
-.q input[type=text]{display:block;width:100%;border:none;border-bottom:1px solid rgba(107,91,78,.4);background:transparent;
+.q input[type=text]{display:block;width:100%;border:none;border-bottom:1px solid rgba(0,0,0,.45);background:transparent;
   padding:10px 2px;font:300 1rem "Montserrat",sans-serif;color:var(--text);outline:none;margin-top:6px}
+.q input[type=text]::placeholder{color:rgba(0,0,0,.45)}
 .q input[type=text]:focus{border-color:var(--rose)}
 .opt{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:300}
 .opt input{width:20px;height:20px;accent-color:var(--rose)}
@@ -143,10 +153,9 @@ body.opened #heroDate{animation:riseIn 1.2s 1s ease both}
   transition:transform .3s ease,filter .3s ease}
 #sendBtn:hover{transform:translateY(-2px);filter:brightness(.96)}
 #sendBtn:disabled{opacity:.6;cursor:wait}
-.consent{font-size:.72rem;opacity:.6;text-align:center;margin-top:18px}
+.consent{font-size:.72rem;text-align:center;margin-top:18px}
 #formStatus{text-align:center;margin-top:14px;min-height:1.4em}
-#formStatus.ok{color:var(--sage)}
-#formStatus.err{color:#a4553f}
+#formStatus.ok,#formStatus.err{color:var(--text)}
 .confetti{position:fixed;z-index:60;pointer-events:none;font-size:18px}
 
 /* ===== Контакты / футер ===== */
@@ -154,16 +163,17 @@ body.opened #heroDate{animation:riseIn 1.2s 1s ease both}
 @media (min-width:560px){#contactsList{grid-template-columns:1fr 1fr}}
 .contact{display:flex;flex-direction:column;align-items:center;gap:2px}
 .c-name{font-size:2rem}
-.c-role{font-size:.68rem;text-transform:uppercase;letter-spacing:.22em;color:var(--rose)}
+.c-role{font-size:.68rem;text-transform:uppercase;letter-spacing:.22em}
 .c-phone{color:var(--text);text-decoration:none;font-weight:400;margin-top:6px;transition:color .3s}
 .c-phone:hover{color:var(--rose)}
-footer{text-align:center;padding:30px 20px 60px}
-#footerNames{font-size:2.4rem;color:var(--rose)}
+footer{text-align:center;padding:30px 20px 60px;background:var(--bg)}
+#footerNames{font-size:2.4rem}
 #footerDate{letter-spacing:.25em;margin-top:6px;font-size:.9rem}
 
 @media (max-width:480px){
   .cal-circle{width:92px;height:112px}
   .cal-d{font-size:2.2rem}
+  #seal{width:138px;height:138px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}

@@ -4,7 +4,6 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---- Тема ---- */
 const rs = document.documentElement.style, T = CONFIG.theme;
 rs.setProperty('--bg', T.bg);
-rs.setProperty('--bg-alt', T.bgAlt);
 rs.setProperty('--sage', T.sage);
 rs.setProperty('--rose', T.rose);
 rs.setProperty('--peach', T.peach);
@@ -155,13 +154,18 @@ function startPetals() {
   })();
 }
 
-/* ---- Конверт ---- */
+/* ---- Печать: трещина → осколки → конверт уезжает ---- */
 $('#seal').addEventListener('click', () => {
+  const seal = $('#seal');
+  if (seal.classList.contains('cracked')) return;
+  seal.classList.add('cracked');
   document.body.classList.remove('locked');
-  document.body.classList.add('opened');
-  $('#envelope').classList.add('opened');
-  startPetals();
-  setTimeout(() => $('#envelope').remove(), 1600);
+  setTimeout(() => {
+    document.body.classList.add('opened');
+    $('#envelope').classList.add('opened');
+    startPetals();
+  }, reduceMotion ? 0 : 420);
+  setTimeout(() => { const e = $('#envelope'); if (e) e.remove(); }, reduceMotion ? 100 : 2100);
 });
 
 /* ---- Появление блоков при скролле ---- */
@@ -190,7 +194,7 @@ function confetti(el) {
 
 /* ---- Отправка анкеты (Apps Script → Telegram; send.php тоже поддерживает) ---- */
 $('#rsvpForm').addEventListener('submit', async e => {
-  e.preventDefault(); // обязательные поля браузер уже проверил
+  e.preventDefault();
   const form = e.target, btn = $('#sendBtn'), status = $('#formStatus');
   const fd = new FormData(form);
   const data = { name: fd.get('name').trim(), attendance: fd.get('attendance'), extra: {}, website: fd.get('website') };
@@ -200,7 +204,6 @@ $('#rsvpForm').addEventListener('submit', async e => {
   });
   btn.disabled = true; status.textContent = 'Отправляем…'; status.className = '';
   try {
-    // text/plain = «простой» запрос: Apps Script не умеет OPTIONS-предзапросы [[10]]
     const r = await fetch(CONFIG.rsvp.endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
